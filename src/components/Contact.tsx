@@ -232,12 +232,12 @@ function CodeLineRow({ tokens, delay, lineNumber }: CodeLine & { lineNumber: num
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="flex items-baseline gap-3 font-mono text-sm"
+          className="flex items-baseline gap-2 sm:gap-3 font-mono text-[11px] xs:text-xs sm:text-sm"
         >
-          <span className="text-white/15 text-xs w-5 flex-shrink-0 text-right select-none">
+          <span className="text-white/15 text-[10px] sm:text-xs w-4 sm:w-5 flex-shrink-0 text-right select-none">
             {lineNumber}
           </span>
-          <span className="whitespace-pre">
+          <span className="whitespace-pre-wrap break-all sm:whitespace-pre sm:break-normal min-w-0">
             {tokens.map((tok, i) => (
               <span key={i} style={{ color: tok.color }}>{tok.text}</span>
             ))}
@@ -327,7 +327,7 @@ export default function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="bg-black py-28 px-6 relative overflow-hidden min-h-screen flex items-center"
+      className="bg-black py-16 sm:py-20 md:py-28 px-4 sm:px-6 relative overflow-hidden min-h-screen flex items-center"
     >
       {/* Ghost watermark — hidden on small screens */}
       <div
@@ -353,13 +353,13 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-16"
+          className="mb-10 sm:mb-12 md:mb-16"
         >
           <p className="text-white/30 text-xs font-medium tracking-[0.2em] uppercase mb-3">
             {'Get in touch'}
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold text-white tracking-tight"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight"
             style={{ fontFamily: "'Space Grotesk', sans-serif", color: '#DCDCAA' }}
           >
             {"Let's work together"}
@@ -379,29 +379,29 @@ export default function Contact() {
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 md:gap-16 items-start">
 
           {/* LEFT — code editor panel */}
-          <div ref={leftRef} className="opacity-0">
+          <div ref={leftRef} className="opacity-0 w-full min-w-0">
             <div
-              className="rounded-2xl overflow-hidden border border-white/[0.06]"
+              className="rounded-2xl overflow-hidden border border-white/[0.06] w-full min-w-0"
               style={{ background: 'rgba(255,255,255,0.02)' }}
             >
               {/* Editor top bar — macOS style dots + filename tab */}
               <div
-                className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.05]"
+                className="flex items-center gap-2 px-3 sm:px-4 py-3 border-b border-white/[0.05]"
                 style={{ background: 'rgba(255,255,255,0.03)' }}
               >
-                <div className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
-                <div className="w-3 h-3 rounded-full" style={{ background: '#febc2e' }} />
-                <div className="w-3 h-3 rounded-full" style={{ background: '#28c840' }} />
-                <span className="ml-3 text-white/20 text-xs font-mono">
+                <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: '#ff5f57' }} />
+                <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: '#febc2e' }} />
+                <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ background: '#28c840' }} />
+                <span className="ml-3 text-white/20 text-xs font-mono truncate">
                   {'contact.ts'}
                 </span>
               </div>
 
               {/* Code lines */}
-              <div className="p-6 flex flex-col gap-2.5 min-h-[320px]">
+              <div className="p-4 sm:p-5 md:p-6 flex flex-col gap-2 sm:gap-2.5 min-h-[280px] sm:min-h-[300px] md:min-h-[320px] min-w-0">
                 {started && codeLines.map((line, i) => (
                   <CodeLineRow key={i} {...line} lineNumber={i + 1} />
                 ))}
@@ -411,9 +411,9 @@ export default function Contact() {
                   <motion.div
                     animate={{ opacity: [1, 0, 1] }}
                     transition={{ duration: 1, repeat: Infinity }}
-                    className="flex items-center gap-3 font-mono text-sm mt-0.5"
+                    className="flex items-center gap-2 sm:gap-3 font-mono text-sm mt-0.5"
                   >
-                    <span className="text-white/15 text-xs w-5 text-right select-none">
+                    <span className="text-white/15 text-[10px] sm:text-xs w-4 sm:w-5 text-right select-none">
                       {codeLines.length + 1}
                     </span>
                     <span
@@ -427,14 +427,14 @@ export default function Contact() {
           </div>
 
           {/* RIGHT — contact form */}
-          <div ref={rightRef} className="opacity-0">
+          <div ref={rightRef} className="opacity-0 w-full min-w-0">
             <AnimatePresence mode="wait">
               {!sent ? (
                 <motion.div
                   key="form"
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0, y: -20 }}
-                  className="flex flex-col gap-5"
+                  className="flex flex-col gap-4 sm:gap-5"
                 >
                   {/* Name — mapped to a "keyword" accent, like declaring a variable */}
                   <div className="flex flex-col gap-2">
@@ -531,7 +531,7 @@ export default function Contact() {
                   initial={{ opacity: 0, scale: 0.95, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ duration: 0.5, ease: 'easeOut' }}
-                  className="flex flex-col items-center justify-center text-center py-20 gap-6"
+                  className="flex flex-col items-center justify-center text-center py-16 sm:py-20 gap-6"
                 >
                   <motion.div
                     initial={{ scale: 0 }}

@@ -117,18 +117,15 @@ function ToolsSlider() {
             return (
               <div
                 key={i}
-                className="flex-shrink-0 flex items-center justify-center"
-                style={{ width: '120px' }}
+                className="flex-shrink-0 flex items-center justify-center w-[80px] sm:w-[120px]"
                 onMouseEnter={() => setTooltip({ name: tool.name })}
                 onMouseLeave={() => setTooltip(null)}
               >
                 <img
                   src={tool.icon}
                   alt={tool.name}
-                  className="transition-all duration-200 hover:scale-115"
+                  className="transition-all duration-200 hover:scale-115 w-11 h-11 sm:w-[70px] sm:h-[70px]"
                   style={{
-                    width:         '70px',
-                    height:        '70px',
                     objectFit:     'contain',
                     display:       'block',
                     pointerEvents: 'none',
