@@ -320,6 +320,10 @@ export const toolsData = [
     name: "Groq",
     icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23F55036'/%3E%3Cpath d='M13.5 4L7 13h5.5L10 20l7-9h-5.5z' fill='white'/%3E%3C/svg%3E",
   },
+  {
+  name: "Pinecone",
+  icon: "https://api.iconify.design/logos:pinecone-icon.svg",
+},
 ];
 
 export const contactData = {
