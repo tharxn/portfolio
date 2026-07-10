@@ -88,8 +88,8 @@ function ToolsSlider() {
   const doubled = [...toolsData, ...toolsData]
 
   return (
-    <div className="mt-16 border-t border-white/[0.04] pt-10">
-      <p className="text-white/20 text-[10px] tracking-[0.2em] uppercase mb-6">
+    <div className="mt-10 sm:mt-12 md:mt-16 border-t border-white/[0.04] pt-6 sm:pt-8 md:pt-10">
+      <p className="text-white/20 text-[9px] sm:text-[10px] tracking-[0.2em] uppercase mb-4 sm:mb-6">
         {'Tools & Technologies'}
       </p>
 
@@ -99,17 +99,17 @@ function ToolsSlider() {
         onMouseLeave={() => { setPaused(false); setTooltip(null) }}
       >
         <div
-          className="absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
+          className="absolute left-0 top-0 bottom-0 w-10 sm:w-16 md:w-20 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to right, #000 0%, transparent 100%)' }}
         />
         <div
-          className="absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none"
+          className="absolute right-0 top-0 bottom-0 w-10 sm:w-16 md:w-20 z-10 pointer-events-none"
           style={{ background: 'linear-gradient(to left, #000 0%, transparent 100%)' }}
         />
 
         <div
           ref={trackRef}
-          className="flex items-center gap-6 py-6"
+          className="flex items-center gap-4 sm:gap-5 md:gap-6 py-4 sm:py-5 md:py-6"
           style={{ width: 'max-content', willChange: 'transform' }}
         >
           {doubled.map((tool, i) => {
@@ -117,14 +117,14 @@ function ToolsSlider() {
             return (
               <div
                 key={i}
-                className="flex-shrink-0 flex items-center justify-center w-[80px] sm:w-[120px]"
+                className="flex-shrink-0 flex items-center justify-center w-[100px] sm:w-[130px] md:w-[145px]"
                 onMouseEnter={() => setTooltip({ name: tool.name })}
                 onMouseLeave={() => setTooltip(null)}
               >
                 <img
                   src={tool.icon}
                   alt={tool.name}
-                  className="transition-all duration-200 hover:scale-115 w-11 h-11 sm:w-[70px] sm:h-[70px]"
+                  className="transition-all duration-200 hover:scale-115 w-16 h-16 sm:w-20 sm:h-20 md:w-[88px] md:h-[88px]"
                   style={{
                     objectFit:     'contain',
                     display:       'block',
@@ -335,7 +335,7 @@ export default function Skills() {
   }
 
   return (
-    <section id="skills" className="bg-black py-28 px-6 relative overflow-hidden">
+    <section id="skills" className="bg-black py-16 sm:py-20 md:py-28 px-4 sm:px-6 relative overflow-hidden">
 
       {/* Ghost watermark — hidden on small screens */}
       <div
@@ -354,13 +354,13 @@ export default function Skills() {
       <div className="max-w-6xl mx-auto relative z-10">
 
         {/* Header */}
-        <div ref={headerRef} className="mb-6 opacity-0">
+        <div ref={headerRef} className="mb-5 sm:mb-6 opacity-0">
           <p className="text-white/30 text-xs font-medium tracking-[0.2em] uppercase mb-3">
             {'Expertise'}
           </p>
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-5">
+          <div className="flex items-end justify-between flex-wrap gap-4 mb-4 sm:mb-5">
             <h2
-              className="text-3xl md:text-4xl font-bold text-white tracking-tight"
+              className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight"
               style={{ fontFamily: "'Space Grotesk', sans-serif", color: '#DCDCAA' }}
             >
               {'Skills & Tools'}
@@ -373,7 +373,7 @@ export default function Skills() {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: 'easeInOut', delay: 0.3 }}
-            className="mb-8 h-px"
+            className="mb-6 sm:mb-8 h-px"
             style={{
               transformOrigin: 'left',
               background:      'linear-gradient(to right, rgba(220,220,170,0.8), rgba(220,220,170,0.2), transparent)',
@@ -381,14 +381,14 @@ export default function Skills() {
           />
 
           {/* Legend */}
-          <div className="flex flex-wrap gap-5 mb-8">
+          <div className="flex flex-wrap gap-3 sm:gap-5 mb-6 sm:mb-8">
             {skillsData.map(cat => (
               <div key={cat.category} className="flex items-center gap-2">
                 <div
-                  className="w-2 h-2 rounded-full"
+                  className="w-2 h-2 rounded-full flex-shrink-0"
                   style={{ background: getCategoryColors(cat.category).border }}
                 />
-                <span className="text-xs text-white/30">{cat.category}</span>
+                <span className="text-[11px] sm:text-xs text-white/30">{cat.category}</span>
               </div>
             ))}
           </div>
@@ -398,9 +398,8 @@ export default function Skills() {
         <div ref={arenaRef} className="opacity-0">
           <div
             ref={containerRef}
-            className="relative w-full rounded-3xl border border-white/[0.05] overflow-hidden"
+            className="relative w-full h-[340px] sm:h-[420px] md:h-[520px] rounded-2xl sm:rounded-3xl border border-white/[0.05] overflow-hidden"
             style={{
-              height:     '520px',
               background: 'radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.012) 0%, transparent 70%)',
             }}
           >
@@ -408,13 +407,13 @@ export default function Skills() {
               className="absolute inset-0 pointer-events-none"
               style={{
                 backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px)',
-                backgroundSize:  '32px 32px',
+                backgroundSize:  '24px 24px',
               }}
             />
-            <div className="absolute top-4 left-5 text-white/10 text-[10px] tracking-widest pointer-events-none select-none uppercase">
+            <div className="absolute top-3 left-4 sm:top-4 sm:left-5 text-white/10 text-[9px] sm:text-[10px] tracking-widest pointer-events-none select-none uppercase">
               {'Drag'}
             </div>
-            <div className="absolute bottom-4 right-5 text-white/10 text-[10px] tracking-widest pointer-events-none select-none uppercase">
+            <div className="absolute bottom-3 right-4 sm:bottom-4 sm:right-5 text-white/10 text-[9px] sm:text-[10px] tracking-widest pointer-events-none select-none uppercase">
               {`${total} skills`}
             </div>
 
@@ -437,7 +436,7 @@ export default function Skills() {
                   }}
                 >
                   <div
-                    className="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap"
+                    className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap"
                     style={{
                       background: colors.bg,
                       border:     `1px solid ${colors.border}`,

@@ -77,7 +77,7 @@ function ProjectCard({
       ref={cardRef}
       whileHover={{ y: -6 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
-      className="opacity-0 group relative rounded-2xl overflow-hidden flex flex-col"
+      className="opacity-0 group relative rounded-2xl overflow-hidden flex flex-col min-w-0"
       style={{
         background: 'rgba(255,255,255,0.02)',
         border:     '1px solid rgba(255,255,255,0.07)',
@@ -90,11 +90,11 @@ function ProjectCard({
       />
 
       {/* Number + links row */}
-      <div className="flex items-start justify-between px-6 pt-7 pb-2">
+      <div className="flex items-start justify-between gap-3 px-4 sm:px-6 pt-5 sm:pt-7 pb-2 flex-wrap">
         <span
           className="text-white/[0.06] font-bold leading-none select-none"
           style={{
-            fontSize:      '5rem',
+            fontSize:      'clamp(2.75rem, 9vw, 5rem)',
             fontFamily:    "'Space Grotesk', sans-serif",
             letterSpacing: '-0.04em',
             lineHeight:    1,
@@ -103,33 +103,33 @@ function ProjectCard({
           {project.number}
         </span>
 
-        <div className="flex items-center gap-2 mt-2">
-  <a
-    href={project.live}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="flex items-center gap-1.5 text-xs font-medium text-white/40 hover:text-[#EAEACC] transition-colors duration-200 border border-white/[0.08] hover:border-white/25 rounded-lg px-3 py-1.5"
-  >
-    <ExternalIcon />
-    Live
-  </a>
+        <div className="flex items-center gap-2 mt-2 flex-wrap">
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-white/40 hover:text-[#EAEACC] transition-colors duration-200 border border-white/[0.08] hover:border-white/25 rounded-lg px-2.5 sm:px-3 py-1.5"
+          >
+            <ExternalIcon />
+            Live
+          </a>
 
-  <a
-    href={project.github}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="flex items-center gap-1.5 text-xs font-medium text-white/40 hover:text-[#EAEACC] transition-colors duration-200 border border-white/[0.08] hover:border-white/25 rounded-lg px-3 py-1.5"
-  >
-    <GitHubIcon />
-    GitHub
-  </a>
-</div>
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-white/40 hover:text-[#EAEACC] transition-colors duration-200 border border-white/[0.08] hover:border-white/25 rounded-lg px-2.5 sm:px-3 py-1.5"
+          >
+            <GitHubIcon />
+            GitHub
+          </a>
+        </div>
       </div>
 
       {/* Title + tagline */}
-      <div className="px-6 pb-4">
+      <div className="px-4 sm:px-6 pb-4">
         <h3
-          className="text-2xl font-bold mb-1.5 leading-tight"
+          className="text-xl sm:text-2xl font-bold mb-1.5 leading-tight"
           style={{ fontFamily: "'Space Grotesk', sans-serif", letterSpacing: '-0.02em', color: '#EAEACC' }}
         >
           {project.title}
@@ -138,11 +138,11 @@ function ProjectCard({
       </div>
 
       {/* Tech stack */}
-      <div className="px-6 pb-5 flex flex-wrap gap-2">
+      <div className="px-4 sm:px-6 pb-5 flex flex-wrap gap-2">
         {project.tech.map((t) => (
           <span
             key={t}
-            className="text-xs text-white/40 border border-white/[0.07] rounded-full px-3 py-1 hover:text-white/70 hover:border-white/20 transition-colors duration-200"
+            className="text-[11px] sm:text-xs text-white/40 border border-white/[0.07] rounded-full px-2.5 sm:px-3 py-1 hover:text-white/70 hover:border-white/20 transition-colors duration-200"
           >
             {t}
           </span>
@@ -150,7 +150,7 @@ function ProjectCard({
       </div>
 
       {/* Dropdown */}
-      <div className="px-6 pb-5 mt-auto">
+      <div className="px-4 sm:px-6 pb-5 mt-auto">
         <button
           type="button"
           onClick={() => setOpen((p) => !p)}
@@ -208,18 +208,18 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="bg-black py-28 px-6 relative overflow-hidden"
+      className="bg-black py-16 sm:py-20 md:py-28 px-4 sm:px-6 relative overflow-hidden"
     >
       {/* Ghost watermark — hidden on small screens */}
       <div
         className="pointer-events-none absolute -top-8 left-6 text-white select-none hidden md:block"
-style={{
-  fontSize:      'clamp(6rem, 18vw, 14rem)',
-  fontFamily:    "'Instrument Serif', serif",
-  opacity:       0.018,
-  lineHeight:    1,
-  letterSpacing: '-0.04em',
-}}
+        style={{
+          fontSize:      'clamp(6rem, 18vw, 14rem)',
+          fontFamily:    "'Instrument Serif', serif",
+          opacity:       0.018,
+          lineHeight:    1,
+          letterSpacing: '-0.04em',
+        }}
       >
         {'Projects'}
       </div>
@@ -229,14 +229,14 @@ style={{
         {/* Header */}
         <div
           ref={headerRef}
-          className="opacity-0 mb-16"
+          className="opacity-0 mb-10 sm:mb-12 md:mb-16"
         >
           <p className="text-white/30 text-xs font-medium tracking-[0.2em] uppercase mb-3">
             {'Selected Work'}
           </p>
           <div className="flex items-end justify-between flex-wrap gap-4">
             <h2
-              className="text-3xl md:text-4xl font-bold text-white tracking-tight"
+              className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight"
               style={{ fontFamily: "'Space Grotesk', sans-serif", color: '#DCDCAA' }}
             >
               {'Projects'}
@@ -258,7 +258,7 @@ style={{
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
           {projectsData.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} />
           ))}
