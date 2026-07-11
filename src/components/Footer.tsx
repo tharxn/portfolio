@@ -128,7 +128,9 @@ function BottomTileGrid() {
   const total = BOT_COLS * BOT_ROWS
   return (
     <div
-      className="absolute left-0 right-0 bottom-0 z-0 grid pointer-events-auto overflow-hidden"
+      // Hidden below sm — no tiles or hover/glow effect on small screens.
+      // Reappears from sm: up, same as before.
+      className="hidden sm:grid absolute left-0 right-0 bottom-0 z-0 pointer-events-auto overflow-hidden"
       style={{
         gridTemplateColumns: `repeat(${BOT_COLS}, ${TILE_SIZE}px)`,
         gridTemplateRows:    `repeat(${BOT_ROWS}, ${TILE_SIZE}px)`,
@@ -304,7 +306,7 @@ export default function Footer() {
         }}
       />
 
-      {/* Tile edges */}
+      {/* Tile edges — all hidden below sm (side tiles were already lg-only) */}
       <SideTileGrid side="left"  />
       <SideTileGrid side="right" />
       <BottomTileGrid />
@@ -436,11 +438,10 @@ export default function Footer() {
           point is NOT inside it, which is what lets hover reach the
           tiles in the strip below. */}
 
-      {/* Spacer reserving room for the bottom tile strip. It is a plain,
-          non-positioned sibling of the z-10 wrapper above — NOT nested
-          inside it — so it never sits in a higher stacking context than
-          BottomTileGrid and can never intercept hover meant for the tiles. */}
-      <div style={{ height: TILE_SIZE * BOT_ROWS }} />
+      {/* Spacer reserving room for the bottom tile strip. Zero height on
+          small screens (no tiles there to reserve space for), restored
+          from sm: up to match BottomTileGrid's actual height. */}
+      <div className="h-0 sm:h-[160px]" />
 
       <style>{`
         @keyframes gradientShift {

@@ -10,7 +10,10 @@ gsap.registerPlugin(ScrollTrigger)
 // Both the line (absolute overlay) and each dot (centered inside this
 // column via flex) key off this same value, so they can never drift
 // out of alignment regardless of card content/height.
-const RAIL_WIDTH = '2rem' // 32px
+// Scales down slightly on narrow screens via clamp() so the card content
+// gets a bit more breathing room on mobile, while staying pixel-locked
+// with the line/dots at every width.
+const RAIL_WIDTH = 'clamp(1.5rem, 6vw, 2rem)'
 
 // Same VS Code "Dark+" token colors used for the CLI panel in the
 // Contact section, reused here as the card accent cycle instead of
@@ -63,13 +66,13 @@ function EducationCard({
       <div className="relative flex justify-center pt-6">
         <div
           ref={dotRef}
-          className="w-3 h-3 rounded-full transition-transform duration-300 group-hover:scale-125"
+          className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-transform duration-300 group-hover:scale-125"
           style={{ background: 'rgb(220, 220, 170)' }}
         />
       </div>
 
       {/* Card */}
-      <div ref={cardRef} className="relative opacity-0">
+      <div ref={cardRef} className="relative opacity-0 min-w-0">
         <motion.div
           whileHover={{ x: 4 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
@@ -98,7 +101,7 @@ function EducationCard({
           />
 
           {/* Card content */}
-          <div className="px-6 py-5 relative z-10">
+          <div className="px-4 py-4 sm:px-6 sm:py-5 relative z-10">
 
             {/* Top row — period (border/bg colored, text stays neutral) */}
             <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -112,12 +115,12 @@ function EducationCard({
 
             {/* Degree + institution + location */}
             <h4
-              className="text-lg font-bold leading-snug mb-1"
+              className="text-base sm:text-lg font-bold leading-snug mb-1 break-words"
               style={{ fontFamily: "'Space Grotesk', sans-serif", letterSpacing: '-0.01em', color: '#DCDCAA' }}
             >
               {item.degree}
             </h4>
-            <p className="text-sm text-white/40 mb-1">
+            <p className="text-sm text-white/40 mb-1 break-words">
               {item.institution}
             </p>
             <p className="text-sm text-white/30">
@@ -181,7 +184,7 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" className="bg-black py-28 px-6 relative overflow-hidden">
+    <section id="about" className="bg-black py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
 
       {/* Ghost watermark */}
       <div
@@ -200,12 +203,12 @@ export default function About() {
       <div className="max-w-3xl mx-auto relative z-10">
 
         {/* Header */}
-        <div ref={headerRef} className="opacity-0 mb-12">
+        <div ref={headerRef} className="opacity-0 mb-10 sm:mb-12">
           <p className="text-white/30 text-xs font-medium tracking-[0.2em] uppercase mb-3">
             {'Who I am'}
           </p>
           <h2
-            className="text-3xl md:text-4xl font-bold text-white tracking-tight"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             {'About Me'}
@@ -226,8 +229,8 @@ export default function About() {
         </div>
 
         {/* Intro */}
-        <div ref={introRef} className="opacity-0 mb-20">
-          <p className="text-white/50 text-lg leading-relaxed mb-8">
+        <div ref={introRef} className="opacity-0 mb-14 sm:mb-20">
+          <p className="text-white/50 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
             {aboutData.intro}
           </p>
           <ul className="flex flex-col gap-3">
@@ -241,15 +244,15 @@ export default function About() {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-white/[0.06] mb-20" />
+        <div className="border-t border-white/[0.06] mb-14 sm:mb-20" />
 
         {/* Education header */}
-        <div ref={eduRef} className="opacity-0 mb-10">
+        <div ref={eduRef} className="opacity-0 mb-8 sm:mb-10">
           <p className="text-white/30 text-xs font-medium tracking-[0.2em] uppercase mb-3">
             {'Background'}
           </p>
           <h3
-            className="text-2xl md:text-3xl font-bold text-white tracking-tight"
+            className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             {'Education'}
@@ -282,7 +285,7 @@ export default function About() {
             }}
           />
 
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-6 sm:gap-8">
             {educationData.map((item, i) => (
               <EducationCard key={item.id} item={item} index={i} />
             ))}
