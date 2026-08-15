@@ -205,13 +205,6 @@ const codeLines: CodeLine[] = [
       { text: `'${universityName}'`, color: VSC.string },
       { text: ',',             color: VSC.punct },
   ]},
-  { delay: 2.2, tokens: [
-      { text: '  available', color: VSC.variable },
-      { text: ': ',          color: VSC.punct },
-      { text: 'true',        color: VSC.keyword },
-      { text: ', ',          color: VSC.punct },
-      { text: "// let's talk ", color: VSC.comment },
-  ]},
   { delay: 2.6, tokens: [
       { text: '};', color: VSC.punct },
   ]},
