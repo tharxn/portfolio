@@ -108,8 +108,28 @@ export const experienceData = [
 
 export const projectsData = [
   {
-    id: 1,
+    id: 4,
     number: "01",
+    title: "Veilo",
+    tagline: "On-device privacy protection for AI chats",
+    description:
+      "A browser extension that checks AI chat prompts for personal information and developer secrets before submission, with selective placeholder redaction across ChatGPT, Claude, Gemini, and Copilot. Runs detection and image OCR locally using TypeScript rules and Tesseract.js, and warns about sensitive content in supported attachments without uploading data to a Veilo server.",
+    tech: [
+      "TypeScript",
+      "Chrome Extensions",
+      "Tesseract.js",
+      "Next.js",
+      "React",
+      "Vite",
+      "Vercel",
+    ],
+    live: "https://veilo-app.vercel.app/",
+    github: "https://github.com/tharxn/Veilo",
+    year: "2026",
+  },
+  {
+    id: 1,
+    number: "02",
     title: "Inquira",
     tagline: "Multi-document RAG research assistant",
     description:
@@ -131,7 +151,7 @@ export const projectsData = [
   },
   {
     id: 2,
-    number: "02",
+    number: "03",
     title: "Clerca",
     tagline: "Personal productivity dashboard",
     description:
@@ -152,7 +172,7 @@ export const projectsData = [
   },
   {
     id: 3,
-    number: "03",
+    number: "04",
     title: "Stolve",
     tagline: "Photo management web application",
     description:
