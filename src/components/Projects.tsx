@@ -104,15 +104,17 @@ function ProjectCard({
         </span>
 
         <div className="flex items-center gap-2 mt-2 flex-wrap">
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-white/40 hover:text-[#EAEACC] transition-colors duration-200 border border-white/[0.08] hover:border-white/25 rounded-lg px-2.5 sm:px-3 py-1.5"
-          >
-            <ExternalIcon />
-            Live
-          </a>
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-white/40 hover:text-[#EAEACC] transition-colors duration-200 border border-white/[0.08] hover:border-white/25 rounded-lg px-2.5 sm:px-3 py-1.5"
+            >
+              <ExternalIcon />
+              Live
+            </a>
+          )}
 
           <a
             href={project.github}

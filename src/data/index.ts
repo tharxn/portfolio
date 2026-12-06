@@ -108,8 +108,30 @@ export const experienceData = [
 
 export const projectsData = [
   {
-    id: 4,
+    id: 5,
     number: "01",
+    title: "Zeroth",
+    tagline: "Personal AI assistant with voice and memory",
+    description:
+      "A full-stack personal AI assistant with streaming chat, real-time voice, and long-term memory. Uses Gemini Live and Groq with provider fallbacks, PostgreSQL for account-scoped conversations and personal records, and Redis for short-lived context and caching. Includes notes, to-dos, reminders, expense tracking, web search, and editable plans with PDF export, with Google OAuth and per-account usage limits.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Gemini Live",
+      "Groq",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+    ],
+    live: null,
+    github: "https://github.com/tharxn/zeroth",
+    year: "2026",
+  },
+  {
+    id: 4,
+    number: "02",
     title: "Veilo",
     tagline: "On-device privacy protection for AI chats",
     description:
@@ -129,7 +151,7 @@ export const projectsData = [
   },
   {
     id: 1,
-    number: "02",
+    number: "03",
     title: "Inquira",
     tagline: "Multi-document RAG research assistant",
     description:
@@ -151,7 +173,7 @@ export const projectsData = [
   },
   {
     id: 2,
-    number: "03",
+    number: "04",
     title: "Clerca",
     tagline: "Personal productivity dashboard",
     description:
@@ -168,26 +190,6 @@ export const projectsData = [
     ],
     live: "https://clerca.vercel.app",
     github: "https://github.com/tharxn/Clerca",
-    year: "2026",
-  },
-  {
-    id: 3,
-    number: "04",
-    title: "Stolve",
-    tagline: "Photo management web application",
-    description:
-      "A full-stack photo management app with Firebase JWT authentication, enforcing token-based access control across all Spring Boot REST API endpoints. Integrates Cloudinary for cloud image storage with per-user album organization, backed by a relational data model mapping User, Album, and Photo entities.",
-    tech: [
-      "React.js",
-      "Spring Boot",
-      "PostgreSQL",
-      "Firebase",
-      "Cloudinary",
-      "Vercel",
-      "Render",
-    ],
-    live: "https://stolve.vercel.app",
-    github: "https://github.com/tharxn/stolve",
     year: "2026",
   },
 ];
