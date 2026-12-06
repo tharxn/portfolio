@@ -125,7 +125,7 @@ export const projectsData = [
       "Redis",
       "Docker",
     ],
-    live: null,
+    live: "https://zerothh.vercel.app/",
     github: "https://github.com/tharxn/zeroth",
     year: "2026",
   },
